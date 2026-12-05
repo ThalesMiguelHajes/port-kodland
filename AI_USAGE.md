@@ -96,5 +96,5 @@ corrigir um erro sem pedir à IA. É esse o critério usado no vídeo de demonst
 
 ## 8. IA em outros projetos
 
-- **Tirania** (GameLab, Sesc Araraquara): não utilizou inteligência artificial generativa.
+- **Tirania** (GameLab, Sesc Araraquara, Godot e GDScript): desenvolvido sem a utilização de inteligência artificial generativa.
 - Nos demais projetos educacionais, quando utilizada, a IA serviu exclusivamente como apoio à documentação.

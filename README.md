@@ -77,5 +77,6 @@ No site publicado, o `main.js` relê o `game.js` e atualiza os trechos e o núme
 
 - Preencher as seções 5 e 6 do [AI_USAGE.md](AI_USAGE.md): validação pessoal e alterações feitas por você.
 - Gravar o vídeo seguindo o [ROTEIRO_VIDEO.md](ROTEIRO_VIDEO.md) e colocar o ID em `videoYoutubeId`.
-- No card do Tirania (seção "Quem fez e outros projetos" do `index.html`): mecânicas e contribuição individual.
+- No card do Tirania: a descrição das **mecânicas** (o campo está escondido com `hidden` no `index.html` até ser preenchido).
+- O card **"Alterações feitas pelo candidato"** (seção de IA) está escondido com `hidden`: preencha e apague o atributo quando houver alterações reais.
 - Opcional: link público do código do Tirania e lista de videoaulas de Godot.

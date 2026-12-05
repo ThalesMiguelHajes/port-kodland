@@ -313,6 +313,8 @@ textarea::placeholder { color: var(--dim); }
 .ai-grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
 @media (min-width: 760px) { .ai-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1060px) { .ai-grid { grid-template-columns: repeat(3, 1fr); } .ai-card--wide { grid-column: span 3; } }
+/* "Testes e validação" ocupa a linha inteira enquanto o card de alterações estiver escondido */
+@media (min-width: 1060px) { .ai-card--fill { grid-column: span 3; } }
 @media (min-width: 760px) and (max-width: 1059px) { .ai-card--wide { grid-column: span 2; } }
 .ai-card { padding: 22px; border-radius: var(--r); background: var(--card); border: 1px solid var(--line); }
 .ai-card h3 { font-size: 18px; margin-bottom: 10px; }
@@ -343,7 +345,9 @@ textarea::placeholder { color: var(--dim); }
 .project__facts dd { margin-top: 2px; color: var(--soft); font-size: 15px; }
 .project__links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 .links { margin-top: 28px; }
-.links h3 { font-size: 18px; margin-bottom: 12px; }
+.links h3 { font-size: 18px; margin-bottom: 6px; }
+.links__intro { margin-bottom: 14px; color: var(--soft); font-size: 15px; }
+.sec-lead + .sec-lead { margin-top: 10px; }
 .links ul { display: grid; gap: 10px; grid-template-columns: 1fr; }
 @media (min-width: 640px) { .links ul { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1000px) { .links ul { grid-template-columns: repeat(3, 1fr); } }

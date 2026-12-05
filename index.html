@@ -642,12 +642,14 @@ function handleKeyUp(event) {
             <p>Código gerado e não entendido é código que ninguém consegue consertar. Cada trecho desta página foi escolhido para poder ser explicado linha por linha a um estudante.</p>
           </article>
 
-          <article class="ai-card">
+          <article class="ai-card ai-card--fill">
             <h3>Testes e validação</h3>
             <p>IA erra. Durante a geração, o jogo passou por testes automáticos em navegador real: movimento, colisões, pontuação, fim de jogo, reinício, parâmetros do laboratório, celular e console sem erros. A validação pessoal do candidato fica registrada em <a href="AI_USAGE.md" data-repo-file="AI_USAGE.md">AI_USAGE.md</a>.</p>
           </article>
 
-          <article class="ai-card ai-card--pending">
+          <!-- Escondido até haver alterações reais feitas pelo candidato.
+               Para mostrar: escreva as alterações no parágrafo abaixo e apague o atributo hidden. -->
+          <article class="ai-card ai-card--pending" hidden>
             <h3>Alterações feitas pelo candidato</h3>
             <p class="pending">A preencher pelo candidato, com as mudanças e correções feitas pessoalmente no código. Registro em <a href="AI_USAGE.md" data-repo-file="AI_USAGE.md">AI_USAGE.md</a>.</p>
           </article>
@@ -679,6 +681,7 @@ function handleKeyUp(event) {
           <p class="eyebrow">08 · Quem fez e outros projetos</p>
           <h2>Thales Miguel Hajes</h2>
           <p class="sec-lead">Estudante de Análise e Desenvolvimento de Sistemas no IFSP, cofundador da ScorpionBits e instrutor de desenvolvimento de jogos em iniciativas educacionais.</p>
+          <p class="sec-lead">Minha intenção é demonstrar não apenas conhecimentos técnicos, mas também minha capacidade de transformar conceitos de programação em experiências de aprendizagem práticas, acessíveis e interativas, incentivando a autonomia, a criatividade e o pensamento crítico dos estudantes.</p>
         </header>
 
         <article class="project">
@@ -686,13 +689,14 @@ function handleKeyUp(event) {
             <img src="assets/tirania.webp" width="1023" height="604" alt="Capa do jogo Tirania" loading="lazy" decoding="async">
           </figure>
           <div class="project__body">
-            <p class="project__tag">Godot · GameLab Sesc Araraquara</p>
+            <p class="project__tag">Godot e GDScript · GameLab Sesc Araraquara</p>
             <h3>Tirania</h3>
-            <p>Projeto desenvolvido em Godot no contexto do GameLab do Sesc Araraquara, uma formação de 45 horas em desenvolvimento de jogos.</p>
+            <p>Projeto desenvolvido durante o GameLab do Sesc Araraquara, uma formação de 45 horas em desenvolvimento de jogos digitais.</p>
             <dl class="project__facts">
-              <div><dt>Mecânicas</dt><dd class="pending">A preencher pelo candidato.</dd></div>
-              <div><dt>Minha contribuição</dt><dd class="pending">A preencher pelo candidato.</dd></div>
-              <div><dt>Uso de IA</dt><dd>O Tirania não utilizou inteligência artificial generativa. Nos demais projetos educacionais, quando usada, a IA serviu apenas como apoio à documentação.</dd></div>
+              <!-- Escondido até haver a descrição das mecânicas: escreva o texto e apague o atributo hidden. -->
+              <div hidden><dt>Mecânicas</dt><dd class="pending">A preencher pelo candidato.</dd></div>
+              <div><dt>Minha contribuição</dt><dd>Elaboração do plano de aulas e dos conteúdos educacionais, orientação dos participantes no uso das ferramentas do Godot, implementação de TileSets e TileMaps, produção musical e desenvolvimento dos efeitos sonoros.</dd></div>
+              <div><dt>Uso de IA</dt><dd>O Tirania foi desenvolvido sem a utilização de inteligência artificial generativa. Nos demais projetos educacionais, quando usada, a IA serviu apenas como apoio à documentação.</dd></div>
             </dl>
             <div class="project__links">
               <a class="btn btn--primary btn--small" href="https://scorpionbits.itch.io/tirania" target="_blank" rel="noopener">Jogar no itch.io ↗</a>
@@ -702,6 +706,7 @@ function handleKeyUp(event) {
 
         <div class="links">
           <h3>Links complementares</h3>
+          <p class="links__intro">Meu portfólio pessoal, meus projetos e a ScorpionBits.</p>
           <ul>
             <li><a href="https://thalesmiguelhajes.github.io/ThalesMiguelHajes/" target="_blank" rel="noopener"><span>Portfólio pessoal</span><small>thalesmiguelhajes.github.io</small></a></li>
             <li><a href="https://scorpionbits.com/" target="_blank" rel="noopener"><span>ScorpionBits</span><small>scorpionbits.com</small></a></li>
