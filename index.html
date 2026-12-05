@@ -608,13 +608,12 @@ function handleKeyUp(event) {
         <div class="ai-grid">
           <article class="ai-card ai-card--wide">
             <h3>O prompt do jogo</h3>
-            <p>O jogo foi gerado a partir do prompt geral escrito pelo candidato. A parte dele que descreve só o jogo está em <a href="PROMPT_JOGO.md" data-repo-file="PROMPT_JOGO.md">PROMPT_JOGO.md</a>, pronta para ser reutilizada. Ela funciona porque diz <b>o que</b> construir, <b>para quem</b> e <b>com quais limites</b>:</p>
+            <p>O jogo foi gerado a partir do prompt geral escrito pelo candidato. A parte dele que descreve só o jogo está em <a href="PROMPT_JOGO.md" data-repo-file="PROMPT_JOGO.md">PROMPT_JOGO.md</a>, pronta para ser reutilizada. Ela está dividida nas quatro partes que todo bom prompt de programação precisa ter:</p>
             <ul class="checks">
-              <li>Define o público (iniciantes de 13 a 17 anos) e pede código didático, com nomes claros e comentários em português.</li>
-              <li>Lista as mecânicas uma a uma: movimento, meteoros, colisões, vidas, pontuação, início e fim.</li>
-              <li>Exige constantes de configuração no topo, velocidades em pixels por segundo e <code>deltaTime</code>.</li>
-              <li>Pede para separar responsabilidades em funções e evitar abstrações desnecessárias.</li>
-              <li>Proíbe dependências externas e define como validar o resultado.</li>
+              <li><b>Resultado esperado:</b> o que é o jogo e para quem é (iniciantes de 13 a 17 anos).</li>
+              <li><b>Funcionalidades:</b> as regras uma por uma, com números: setas e A/D, meteoros, 3 vidas, 10 pontos, fim de jogo.</li>
+              <li><b>Limites técnicos:</b> só JavaScript e Canvas, constantes no topo, pixels por segundo com <code>deltaTime</code>, funções pequenas e nada de bibliotecas.</li>
+              <li><b>Formato da resposta:</b> arquivos completos, uma explicação curta e uma lista de testes para fazer.</li>
             </ul>
           </article>
 
