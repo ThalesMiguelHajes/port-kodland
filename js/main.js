@@ -80,6 +80,20 @@ const SITE = {
 })();
 
 // =========================================================
+// Ao começar uma partida, a tela do jogo aparece inteira
+// =========================================================
+function showWholeGame() {
+  const stage = document.querySelector('.play__stage');
+  const box = stage.getBoundingClientRect();
+  const fits = box.top >= 64 && box.bottom <= window.innerHeight;
+  if (!fits) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    stage.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+  }
+}
+document.getElementById('overlay-button').addEventListener('click', showWholeGame);
+
+// =========================================================
 // Trechos de código: realce de sintaxe
 // Os trechos já vêm no HTML (cópias de game.js). Quando a página está
 // publicada, eles são relidos do game.js para nunca ficarem desatualizados.
@@ -322,8 +336,8 @@ refreshSnippetsFromSource();
       overlayHypothesis.hidden = true;
     }
     say(guess ? 'Experimento iniciado. Boa sorte!' : 'Experimento iniciado sem hipótese. Na próxima, tente prever antes!');
-    document.getElementById('jogar').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     startGame();
+    showWholeGame();
   });
 
   document.getElementById('lab-reset').addEventListener('click', () => {
