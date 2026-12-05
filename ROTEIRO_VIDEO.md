@@ -1,5 +1,8 @@
 # Roteiro do vídeo — demonstração técnica (Kodland)
 
+> **Versão mais completa:** a preparação definitiva da aula está na pasta [`preparacao-video/`](preparacao-video/)
+> (roteiro, guia de gravação, experimento testado, perguntas e checklist). Este arquivo fica como resumo.
+
 O vídeo segue as três partes pedidas, nessa ordem:
 
 1. **O prompt:** mostrar o prompt e o que faz dele um bom prompt.

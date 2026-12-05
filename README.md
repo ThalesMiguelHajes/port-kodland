@@ -24,7 +24,8 @@ sem fontes externas.
 ├── assets/             imagens (capa do Tirania)
 ├── AI_USAGE.md         o que foi feito com IA e o que foi feito pelo candidato
 ├── PROMPT_JOGO.md      o prompt específico para gerar o jogo
-├── ROTEIRO_VIDEO.md    roteiro da demonstração técnica em vídeo
+├── ROTEIRO_VIDEO.md    roteiro da demonstração técnica em vídeo (resumo)
+├── preparacao-video/   materiais internos de preparação da videoaula
 └── .nojekyll
 ```
 
@@ -38,6 +39,10 @@ python3 -m http.server 8000
 ```
 
 Depois acesse `http://localhost:8000`.
+
+> **Editando o código?** Com esse servidor, o navegador pode continuar usando o `game.js` antigo depois de um F5.
+> Para editar e recarregar, abra o `index.html` direto ou use **Ctrl+Shift+R**. Há um comando de servidor sem
+> cache em [`preparacao-video/04-guia-de-gravacao.md`](preparacao-video/04-guia-de-gravacao.md).
 
 ## Publicar no GitHub Pages
 

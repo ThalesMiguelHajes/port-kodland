@@ -1,7 +1,8 @@
 # Prompt do jogo — AstroDash Web
 
 Este é o prompt **específico do jogo**, separado do prompt geral que descreve a página. O jogo foi gerado
-junto com a página, a partir do prompt geral do candidato; aqui fica só a parte do jogo, pronta para reutilizar.
+pelo Claude Code junto com a página, a partir do prompt geral que o candidato elaborou com apoio do ChatGPT;
+aqui fica só a parte do jogo, pronta para reutilizar.
 É o que aparece na parte 1 do vídeo de demonstração ([roteiro](ROTEIRO_VIDEO.md)).
 
 O prompt está dividido nas quatro partes que todo bom prompt de programação precisa ter.

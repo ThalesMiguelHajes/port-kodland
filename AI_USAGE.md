@@ -6,14 +6,18 @@
 Este documento registra, com transparência, o que foi feito com auxílio de IA e o que foi feito
 pelo candidato. Os campos marcados com **[A PREENCHER]** devem ser completados pelo candidato.
 
-## 1. Ferramenta
+## 1. Ferramentas
 
-- **IA utilizada:** Claude (Anthropic), em uma sessão do Claude Code.
-- **Data da geração:** dezembro de 2026.
+| Etapa | Ferramenta |
+|---|---|
+| Elaboração do prompt geral do projeto | **ChatGPT** (OpenAI), com o candidato |
+| Implementação do jogo, da página e da documentação | **Claude Code** (Anthropic) |
 
-## 2. Requisitos definidos pelo candidato
+- **Data:** dezembro de 2026.
 
-O candidato escreveu o prompt geral do projeto, definindo:
+## 2. Contribuição inicial do candidato
+
+O candidato concebeu o projeto e, com apoio do ChatGPT, elaborou o prompt geral, definindo:
 
 - O objetivo: uma página educacional para o processo seletivo de Tutor de Code & Game da Kodland,
   com público de 13 a 17 anos.
@@ -23,8 +27,9 @@ O candidato escreveu o prompt geral do projeto, definindo:
   o laboratório com hipóteses e as seções sobre IA, vídeo e outros projetos.
 - As constantes de configuração e seus valores padrão.
 - A estrutura de arquivos e os critérios de teste.
+- O direcionamento pedagógico: aprendizagem prática, experimentação, perguntas orientadoras e hipóteses.
 
-O jogo e a página foram gerados a partir desse prompt geral. O [PROMPT_JOGO.md](PROMPT_JOGO.md) reúne
+O jogo e a página foram gerados pelo Claude Code a partir desse prompt geral. O [PROMPT_JOGO.md](PROMPT_JOGO.md) reúne
 apenas a parte que descreve o jogo, para ser reutilizada e mostrada no vídeo de demonstração.
 
 ## 3. O que a IA implementou
@@ -35,6 +40,7 @@ apenas a parte que descreve o jogo, para ser reutilizada e mostrada no vídeo de
 | `js/main.js` | Abas dos conceitos, realce de sintaxe, diagrama ao vivo e Laboratório. |
 | `index.html`, `css/style.css` | A página, os diagramas em SVG e o visual. |
 | `README.md`, `AI_USAGE.md`, `PROMPT_JOGO.md`, `ROTEIRO_VIDEO.md` | A documentação (este arquivo inclusive, com campos pendentes para o candidato). |
+| `preparacao-video/` | Materiais internos de preparação da videoaula: análise do código, prompt didático, roteiro, guia de gravação, experimento, perguntas e checklist. |
 
 A imagem do Tirania (`assets/tirania.webp`) **não** foi gerada por IA: é a capa do jogo publicado pela turma do GameLab.
 
@@ -55,6 +61,11 @@ A IA rodou testes automáticos em um navegador real (Chromium), num servidor loc
 - Página: os trechos de código são idênticos ao `game.js`; abas funcionam por teclado; links
   internos levam a seções existentes; console sem erros nem avisos.
 - Celular (390 px): sem rolagem lateral, botões de toque visíveis e funcionando.
+
+Na preparação da videoaula, a IA também testou o experimento ao vivo numa **cópia** do projeto:
+a travessia da tela levou ~1,76 s a 250 px/s e ~0,88 s a 500 px/s. O teste mostrou que, com o
+`python -m http.server` comum, um F5 continua usando o `game.js` antigo; abrindo o `index.html` direto, ou com
+um servidor sem cache, o F5 pega a mudança. O `js/game.js` do repositório não foi alterado nesse teste.
 
 Durante esses testes, a IA encontrou e corrigiu um problema dela mesma: ao começar a partida, o
 foco ia para o jogo e a página rolava sozinha. A correção foi usar `focus({ preventScroll: true })`.
