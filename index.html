@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AstroDash Web · Aprendendo programação através de jogos</title>
+  <meta name="description" content="AstroDash Web: um jogo em JavaScript e Canvas para aprender variáveis, eventos, condicionais, laços, funções e estado, com laboratório de experimentação e uso consciente de IA.">
+  <meta name="theme-color" content="#060a1f">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AstroDash Web · Aprendendo programação através de jogos">
+  <meta property="og:description" content="Jogue, entenda o código e experimente: um jogo de nave para aprender os fundamentos da programação.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23060a1f'/%3E%3Cpath d='M16 5 26 26H6z' fill='%237dd3fc'/%3E%3Ccircle cx='16' cy='19' r='3' fill='%234c1d95'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <div class="sky" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="#inicio" aria-label="AstroDash Web, início">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4 27 27H5z"/><circle cx="16" cy="19" r="3"/></svg>
+        AstroDash<span>Web</span>
+      </a>
+      <nav class="nav" aria-label="Seções">
+        <a href="#jogar">Jogar</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#aprender">Aprender</a>
+        <a href="#laboratorio">Laboratório</a>
+        <a href="#ia">IA</a>
+      </nav>
+      <a class="btn btn--small btn--primary" href="#jogar">Jogar agora</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ===================== APRESENTAÇÃO ===================== -->
+    <section class="hero" id="inicio">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">Projeto educacional · JavaScript + Canvas</p>
+          <h1>AstroDash <span class="grad">Web</span></h1>
+          <p class="hero__sub">Aprendendo programação através de jogos.</p>
+          <p class="hero__lead">
+            Um jogo pequeno de verdade: você pilota uma nave e desvia de meteoros.
+            Por trás dele estão os fundamentos de qualquer programa: <strong>variáveis, eventos,
+            condicionais, laços, funções e estado</strong>. Aqui você joga, abre o código e
+            muda as regras para ver o que acontece.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#jogar">Jogar agora <span aria-hidden="true">→</span></a>
+            <a class="btn btn--ghost" href="#aprender">Entender o código</a>
+          </div>
+          <ul class="hero__facts" aria-label="Sobre o projeto">
+            <li><b>1</b> arquivo de jogo</li>
+            <li><b>6</b> conceitos explicados</li>
+            <li><b>0</b> instalações</li>
+          </ul>
+        </div>
+        <div class="hero__art" aria-hidden="true">
+          <div class="orbit orbit--a"></div>
+          <div class="orbit orbit--b"></div>
+          <svg class="hero__ship" viewBox="0 0 120 140">
+            <path class="flame" d="M46 118 60 140 74 118z"/>
+            <path class="hull" d="M60 6 110 122H10z"/>
+            <circle class="cabin" cx="60" cy="78" r="14"/>
+          </svg>
+          <span class="rock rock--1"></span>
+          <span class="rock rock--2"></span>
+          <span class="rock rock--3"></span>
+          <code class="float-code float-code--a">player.x -= speed * deltaTime</code>
+          <code class="float-code float-code--b">if (isColliding(a, b))</code>
+          <code class="float-code float-code--c">for (const meteor of meteors)</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== JOGO ===================== -->
+    <section class="section" id="jogar">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="eyebrow">01 · Jogue AstroDash</p>
+          <h2>Desvie dos meteoros. Cada um que passa vale pontos.</h2>
+        </header>
+
+        <div class="play">
+          <div class="play__stage">
+            <div class="hud" aria-label="Placar">
+              <p><span>Pontos</span><b id="hud-score">0</b></p>
+              <p><span>Vidas</span><b id="hud-lives" class="hud__lives" aria-label="3 vidas">♥♥♥</b></p>
+              <p><span>Recorde</span><b id="hud-best">0</b></p>
+            </div>
+            <div class="screen">
+              <canvas id="game-canvas" width="480" height="640" tabindex="-1"
+                role="img" aria-label="Tela do jogo AstroDash: uma nave na parte de baixo desviando de meteoros que caem"></canvas>
+              <div class="overlay" id="game-overlay">
+                <p class="overlay__kicker">AstroDash Web</p>
+                <h3 id="overlay-title">Pronto para decolar?</h3>
+                <p id="overlay-text" role="status">Use ← → ou A e D para desviar. Você tem 3 vidas.</p>
+                <button class="btn btn--primary" id="overlay-button" type="button">Começar partida</button>
+                <p class="overlay__hypothesis" id="overlay-hypothesis" hidden></p>
+              </div>
+            </div>
+            <div class="touch" aria-label="Controles para celular">
+              <button class="touch__btn" id="touch-left" type="button" aria-label="Mover para a esquerda">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+              </button>
+              <button class="touch__btn" id="touch-right" type="button" aria-label="Mover para a direita">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <aside class="play__help" aria-label="Como jogar">
+            <div class="help-card">
+              <h3>Controles</h3>
+              <ul class="keys">
+                <li><kbd>←</kbd><kbd>→</kbd> ou <kbd>A</kbd><kbd>D</kbd> <span>movem a nave</span></li>
+                <li><span class="tap">◀ ▶</span> <span>botões na tela, no celular</span></li>
+              </ul>
+            </div>
+            <div class="help-card">
+              <h3>Regras</h3>
+              <ul class="rules">
+                <li><span class="dot dot--blue"></span>Cada meteoro que passa por você vale <b>10 pontos</b>.</li>
+                <li><span class="dot dot--red"></span>Encostou em um meteoro? Perde <b>1 vida</b> e a tela pisca.</li>
+                <li><span class="dot dot--violet"></span>Com <b>0 vidas</b>, a partida termina e mostra sua pontuação.</li>
+              </ul>
+            </div>
+            <div class="help-card help-card--tip">
+              <h3>Quer mudar as regras?</h3>
+              <p>No <a href="#laboratorio">Laboratório</a> você muda a velocidade, as vidas e os pontos, e testa sua hipótese.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== COMO FUNCIONA ===================== -->
+    <section class="section section--alt" id="como-funciona">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="eyebrow">02 · Como o jogo funciona</p>
+          <h2>Seis mecânicas, uma por vez.</h2>
+          <p class="sec-lead">Todo jogo de ação repete o mesmo ciclo dezenas de vezes por segundo: ler o jogador, atualizar o mundo e desenhar. Veja cada peça.</p>
+        </header>
+
+        <div class="mechanics">
+          <article class="mech">
+            <svg class="mech__art" viewBox="0 0 200 110" aria-hidden="true">
+              <line class="ln" x1="20" y1="90" x2="180" y2="90"/>
+              <path class="ship ghost" d="M70 50 86 82H54z"/>
+              <path class="ship" d="M118 50 134 82H102z"/>
+              <path class="arrow" d="M80 34h28m-6-6 6 6-6 6"/>
+              <text x="94" y="104" class="tx">x aumenta</text>
+            </svg>
+            <h3>Movimentação</h3>
+            <p>Enquanto a tecla está apertada, a posição <code>x</code> da nave muda um pouco a cada quadro: <em>distância = velocidade × tempo</em>.</p>
+            <p class="mech__example">250 px/s × 0,016 s ≈ <b>4 px</b> por quadro</p>
+          </article>
+
+          <article class="mech">
+            <svg class="mech__art" viewBox="0 0 200 110" aria-hidden="true">
+              <rect class="frame" x="20" y="22" width="160" height="80" rx="6"/>
+              <circle class="mrock" cx="60" cy="12" r="9"/>
+              <circle class="mrock" cx="132" cy="44" r="12"/>
+              <circle class="mrock dim" cx="98" cy="80" r="8"/>
+              <text x="100" y="64" class="tx" text-anchor="middle">a cada 1000 ms</text>
+            </svg>
+            <h3>Geração de meteoros</h3>
+            <p>Um cronômetro soma o tempo. Quando passa do intervalo, nasce um meteoro acima da tela, em uma posição <code>x</code> sorteada.</p>
+            <p class="mech__example">tempo ≥ 1000 ms → <b>novo meteoro</b> e zera o tempo</p>
+          </article>
+
+          <article class="mech">
+            <svg class="mech__art" viewBox="0 0 200 110" aria-hidden="true">
+              <rect class="box" x="60" y="40" width="50" height="44"/>
+              <rect class="box box--hot" x="92" y="20" width="44" height="44"/>
+              <rect class="overlap" x="92" y="40" width="18" height="24"/>
+              <text x="100" y="104" class="tx" text-anchor="middle">sobreposição = batida</text>
+            </svg>
+            <h3>Detecção de colisões</h3>
+            <p>Nave e meteoro viram retângulos invisíveis. Se eles se sobrepõem na horizontal <b>e</b> na vertical, houve batida.</p>
+            <p class="mech__example">4 comparações com <code>&lt;</code> e <code>&gt;</code> resolvem tudo</p>
+          </article>
+
+          <article class="mech">
+            <svg class="mech__art" viewBox="0 0 200 110" aria-hidden="true">
+              <line class="ln" x1="20" y1="84" x2="180" y2="84" stroke-dasharray="4 6"/>
+              <circle class="mrock" cx="70" cy="98" r="10"/>
+              <text x="140" y="44" class="tx tx--big" text-anchor="middle">+10</text>
+              <text x="100" y="74" class="tx" text-anchor="middle">saiu da tela</text>
+            </svg>
+            <h3>Pontuação</h3>
+            <p>Quando um meteoro passa da borda de baixo sem bater, você desviou: ele sai da lista e a pontuação aumenta.</p>
+            <p class="mech__example">score = 30 + 10 → <b>40</b></p>
+          </article>
+
+          <article class="mech">
+            <svg class="mech__art" viewBox="0 0 200 110" aria-hidden="true">
+              <text x="100" y="62" class="tx tx--heart" text-anchor="middle">♥ ♥ ♡</text>
+              <text x="100" y="94" class="tx" text-anchor="middle">lives = 3 − 1 = 2</text>
+            </svg>
+            <h3>Sistema de vidas</h3>
+            <p>Cada batida tira uma vida. A variável começa em 3 e só diminui, e o placar mostra um coração para cada vida restante.</p>
+            <p class="mech__example">lives -= 1</p>
+          </article>
+
+          <article class="mech">
+            <svg class="mech__art" viewBox="0 0 200 110" aria-hidden="true">
+              <rect class="pill" x="4" y="40" width="58" height="26" rx="13"/><text x="33" y="58" class="tx" text-anchor="middle">início</text>
+              <rect class="pill pill--on" x="72" y="40" width="64" height="26" rx="13"/><text x="104" y="58" class="tx" text-anchor="middle">jogando</text>
+              <rect class="pill" x="146" y="40" width="50" height="26" rx="13"/><text x="171" y="58" class="tx" text-anchor="middle">fim</text>
+              <path class="arrow" d="M63 53h7m-4-4 4 4-4 4M137 53h7m-4-4 4 4-4 4"/>
+              <text x="100" y="94" class="tx" text-anchor="middle">lives ≤ 0 → fim</text>
+            </svg>
+            <h3>Encerramento</h3>
+            <p>O jogo guarda em que tela está. Com zero vidas, ele muda para <code>'fim'</code>, para de mover tudo e mostra a pontuação final.</p>
+            <p class="mech__example">game.screen = <b>'fim'</b></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== APRENDENDO PROGRAMAÇÃO ===================== -->
+    <section class="section" id="aprender">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="eyebrow">03 · Aprendendo programação</p>
+          <h2>Os mesmos conceitos de qualquer programa, dentro do jogo.</h2>
+          <p class="sec-lead">Os trechos abaixo são cópias exatas do arquivo <code>js/game.js</code>, com o número das linhas. Escolha um conceito.</p>
+        </header>
+
+        <div class="tabs" role="tablist" aria-label="Conceitos de programação">
+          <button role="tab" id="tab-variaveis" aria-controls="panel-variaveis" aria-selected="true">Variáveis</button>
+          <button role="tab" id="tab-eventos" aria-controls="panel-eventos" aria-selected="false" tabindex="-1">Eventos</button>
+          <button role="tab" id="tab-condicionais" aria-controls="panel-condicionais" aria-selected="false" tabindex="-1">Condicionais</button>
+          <button role="tab" id="tab-lacos" aria-controls="panel-lacos" aria-selected="false" tabindex="-1">Laços</button>
+          <button role="tab" id="tab-funcoes" aria-controls="panel-funcoes" aria-selected="false" tabindex="-1">Funções</button>
+          <button role="tab" id="tab-estado" aria-controls="panel-estado" aria-selected="false" tabindex="-1">Estado</button>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-variaveis" aria-labelledby="tab-variaveis">
+          <div class="panel__text">
+            <h3>Variáveis</h3>
+            <p class="concept-what">Uma variável é uma caixa com nome onde o programa guarda um valor que pode mudar. A pontuação, as vidas e a posição da nave são variáveis.</p>
+            <h4>No jogo</h4>
+            <p>Quando você desvia, <code>game.score</code> aumenta. Quando você aperta →, <code>player.x</code> aumenta e a nave aparece mais à direita.</p>
+            <div class="question"><b>Pense nisso</b><p>Por que <code>player.y</code> nunca muda durante a partida? O que aconteceria se mudasse?</p></div>
+          </div>
+          <div class="panel__code">
+            <figure class="snippet" data-trecho="estado"><figcaption><span class="snippet__file">js/game.js</span> <span class="snippet__lines">linhas 57–73</span></figcaption><pre><code>const game = {
+  screen: 'inicio',        // em que tela estamos: 'inicio', 'jogando' ou 'fim'
+  score: 0,                // pontuação atual
+  lives: INITIAL_LIVES,    // vidas restantes
+  meteors: [],             // lista com todos os meteoros na tela
+  timeSinceLastMeteor: 0,  // milissegundos desde o último meteoro criado
+  timePlayed: 0,           // segundos de partida
+  bestScore: 0,            // recorde desta visita
+  hitFlash: 0,             // segundos de "tela piscando" depois de uma batida
+};
+
+const player = {
+  x: GAME_WIDTH / 2 - 20,  // posição horizontal (lado esquerdo da nave)
+  y: GAME_HEIGHT - 90,     // posição vertical (a nave não sobe nem desce)
+  width: 40,
+  height: 48,
+};</code></pre></figure>
+          </div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-eventos" aria-labelledby="tab-eventos" hidden>
+          <div class="panel__text">
+            <h3>Eventos</h3>
+            <p class="concept-what">Um evento é um aviso do navegador: "uma tecla foi apertada", "um botão foi tocado". O programa diz qual função deve rodar quando o aviso chegar.</p>
+            <h4>No jogo</h4>
+            <p>Ao apertar ←, o navegador chama <code>handleKeyDown</code>, que marca <code>keys.left = true</code>. Ao soltar, <code>handleKeyUp</code> volta para <code>false</code>. A nave anda enquanto o valor for <code>true</code>.</p>
+            <div class="question"><b>Pense nisso</b><p>Por que guardamos "a tecla está apertada" em vez de mover a nave direto dentro do evento?</p></div>
+          </div>
+          <div class="panel__code">
+            <figure class="snippet" data-trecho="eventos"><figcaption><span class="snippet__file">js/game.js</span> <span class="snippet__lines">linhas 103–119</span></figcaption><pre><code>function handleKeyDown(event) {
+  // Ignora o teclado enquanto a pessoa digita em um campo de texto
+  if (event.target.matches('input, textarea, select')) return;
+
+  if (isLeftKey(event.key)) keys.left = true;
+  if (isRightKey(event.key)) keys.right = true;
+
+  // Durante a partida, as setas movem a nave em vez de rolar a página
+  if (game.screen === 'jogando' &amp;&amp; (isLeftKey(event.key) || isRightKey(event.key))) {
+    event.preventDefault();
+  }
+}
+
+function handleKeyUp(event) {
+  if (isLeftKey(event.key)) keys.left = false;
+  if (isRightKey(event.key)) keys.right = false;
+}</code></pre></figure>
+          </div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-condicionais" aria-labelledby="tab-condicionais" hidden>
+          <div class="panel__text">
+            <h3>Condicionais</h3>
+            <p class="concept-what">Um <code>if</code> faz uma pergunta de sim ou não. Se a resposta for sim, o bloco de código dentro dele roda; se não, é pulado.</p>
+            <h4>No jogo</h4>
+            <p>A cada quadro o jogo pergunta: "a nave encostou neste meteoro?". Se sim, perde uma vida. Depois pergunta: "acabaram as vidas?". Se sim, a partida termina.</p>
+            <div class="question"><b>Pense nisso</b><p>O que mudaria se a condição fosse <code>game.lives &lt; 0</code> em vez de <code>game.lives &lt;= 0</code>?</p></div>
+          </div>
+          <div class="panel__code">
+            <figure class="snippet" data-trecho="condicionais"><figcaption><span class="snippet__file">js/game.js</span> <span class="snippet__lines">linhas 224–233</span></figcaption><pre><code>function checkCollisions() {
+  for (let i = game.meteors.length - 1; i &gt;= 0; i--) {
+    const meteor = game.meteors[i];
+
+    if (isColliding(hitbox(player), hitbox(meteor))) {
+      game.meteors.splice(i, 1); // o meteoro que bateu some
+      loseLife();
+    }
+  }
+}</code></pre></figure>
+            <figure class="snippet" data-trecho="vidas"><figcaption><span class="snippet__file">js/game.js</span> <span class="snippet__lines">linhas 247–254</span></figcaption><pre><code>function loseLife() {
+  game.lives -= 1;
+  game.hitFlash = 0.35; // a tela pisca por 0,35 segundo
+
+  if (game.lives &lt;= 0) {
+    endGame();
+  }
+}</code></pre></figure>
+          </div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-lacos" aria-labelledby="tab-lacos" hidden>
+          <div class="panel__text">
+            <h3>Laços de repetição</h3>
+            <p class="concept-what">Um laço repete o mesmo código para cada item de uma lista. Em vez de escrever uma linha para cada meteoro, escrevemos uma vez e o <code>for</code> repete.</p>
+            <h4>No jogo</h4>
+            <p>Todo quadro, o laço passa por cada meteoro: move para baixo, gira e confere se ele já saiu da tela. Se saiu, remove e dá os pontos.</p>
+            <div class="question"><b>Pense nisso</b><p>O laço anda de trás para frente (<code>i--</code>). O que poderia dar errado se ele andasse para frente e removesse itens no caminho?</p></div>
+          </div>
+          <div class="panel__code">
+            <figure class="snippet" data-trecho="lacos"><figcaption><span class="snippet__file">js/game.js</span> <span class="snippet__lines">linhas 183–196</span></figcaption><pre><code>function updateMeteors(deltaTime) {
+  // Percorremos a lista de trás para frente porque vamos remover itens dela
+  for (let i = game.meteors.length - 1; i &gt;= 0; i--) {
+    const meteor = game.meteors[i];
+    meteor.y += meteor.speed * deltaTime;
+    meteor.rotation += meteor.spin * deltaTime;
+
+    // Saiu por baixo da tela: o jogador desviou!
+    if (meteor.y &gt; GAME_HEIGHT) {
+      game.meteors.splice(i, 1);
+      addScore();
+    }
+  }
+}</code></pre></figure>
+          </div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-funcoes" aria-labelledby="tab-funcoes" hidden>
+          <div class="panel__text">
+            <h3>Funções</h3>
+            <p class="concept-what">Uma função é um bloco de código com nome, que faz uma tarefa só. Dividir o jogo em funções deixa cada parte fácil de ler, testar e mudar.</p>
+            <h4>No jogo</h4>
+            <p><code>update</code> chama uma função para cada responsabilidade: mover a nave, criar meteoros, mover meteoros e checar colisões. <code>gameLoop</code> junta tudo e pede o próximo quadro.</p>
+            <div class="question"><b>Pense nisso</b><p>Se você quisesse adicionar um item que dá vida extra, em qual função mexeria primeiro? Precisaria criar uma nova?</p></div>
+          </div>
+          <div class="panel__code">
+            <figure class="snippet" data-trecho="loop"><figcaption><span class="snippet__file">js/game.js</span> <span class="snippet__lines">linhas 432–460</span></figcaption><pre><code>function update(deltaTime) {
+  // Estrelas e "tela piscando" funcionam em qualquer tela
+  for (const star of stars) {
+    star.y += star.speed * deltaTime;
+    if (star.y &gt; GAME_HEIGHT) star.y = 0;
+  }
+  if (game.hitFlash &gt; 0) game.hitFlash -= deltaTime;
+
+  if (game.screen !== 'jogando') return; // fora da partida, nada mais se move
+
+  game.timePlayed += deltaTime;
+  updatePlayer(deltaTime);
+  spawnMeteors(deltaTime);
+  updateMeteors(deltaTime);
+  checkCollisions();
+  updateHud();
+}
+
+function gameLoop(currentTime) {
+  // deltaTime = segundos desde o quadro anterior (no máximo 0,05 s,
+  // para o jogo não "pular" quando a aba volta do segundo plano)
+  const deltaTime = Math.min((currentTime - lastTime) / 1000, 0.05);
+  lastTime = currentTime;
+
+  update(deltaTime);
+  draw();
+
+  requestAnimationFrame(gameLoop); // pede o próximo quadro
+}</code></pre></figure>
+          </div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-estado" aria-labelledby="tab-estado" hidden>
+          <div class="panel__text">
+            <h3>Estado</h3>
+            <p class="concept-what">Estado é a "fotografia" de tudo o que o jogo sabe em um instante: tela atual, pontos, vidas e meteoros. Mudar o estado muda o que acontece a seguir.</p>
+            <h4>No jogo</h4>
+            <p><code>startGame</code> coloca o estado de volta ao começo e muda a tela para <code>'jogando'</code>. É por isso que reiniciar funciona sem recarregar a página.</p>
+            <div class="question"><b>Pense nisso</b><p>Por que <code>bestScore</code> não volta a zero em <code>startGame</code>, mas <code>score</code> volta?</p></div>
+          </div>
+          <div class="panel__code">
+            <figure class="snippet" data-trecho="inicio"><figcaption><span class="snippet__file">js/game.js</span> <span class="snippet__lines">linhas 262–276</span></figcaption><pre><code>function startGame() {
+  game.score = 0;
+  game.lives = config.initialLives;
+  game.meteors = [];
+  game.timeSinceLastMeteor = 0;
+  game.timePlayed = 0;
+  game.hitFlash = 0;
+  player.x = GAME_WIDTH / 2 - player.width / 2;
+  keys.left = false;
+  keys.right = false;
+
+  game.screen = 'jogando';
+  hideOverlay();
+  updateHud();
+}</code></pre></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== DA AÇÃO AO RESULTADO ===================== -->
+    <section class="section section--alt" id="acao">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="eyebrow">04 · Da ação ao resultado</p>
+          <h2>O que acontece entre apertar a tecla e ver a nave andar.</h2>
+          <p class="sec-lead">Comece uma partida e aperte ← ou →: os quatro passos acendem com os valores reais do jogo.</p>
+        </header>
+
+        <ol class="flow" id="flow">
+          <li class="flow__step" data-step="1">
+            <span class="flow__n">1</span>
+            <h3>Você aperta uma tecla</h3>
+            <p class="flow__live">Tecla: <output id="live-key">—</output></p>
+          </li>
+          <li class="flow__step" data-step="2">
+            <span class="flow__n">2</span>
+            <h3>O JavaScript identifica o evento</h3>
+            <p class="flow__live"><code>keys.left</code> = <output id="live-left">false</output> · <code>keys.right</code> = <output id="live-right">false</output></p>
+          </li>
+          <li class="flow__step" data-step="3">
+            <span class="flow__n">3</span>
+            <h3>A posição da nave muda</h3>
+            <p class="flow__live"><code>player.x</code>: <output id="live-x">—</output></p>
+          </li>
+          <li class="flow__step" data-step="4">
+            <span class="flow__n">4</span>
+            <h3>O Canvas desenha na nova posição</h3>
+            <p class="flow__live">Nave desenhada em x = <output id="live-draw">—</output></p>
+          </li>
+        </ol>
+        <p class="flow__hint" id="flow-hint">Dica: vá até o <a href="#jogar">jogo</a>, comece uma partida e volte aqui com a tela rolada, ou deixe as duas partes visíveis.</p>
+
+        <div class="flow-code">
+          <figure class="snippet" data-trecho="eventos" data-label="Passos 1 e 2 · o evento muda keys"><figcaption><span class="snippet__file">js/game.js</span> <span class="snippet__lines">linhas 103–119</span> <span class="snippet__label">Passos 1 e 2 · o evento muda keys</span></figcaption><pre><code>function handleKeyDown(event) {
+  // Ignora o teclado enquanto a pessoa digita em um campo de texto
+  if (event.target.matches('input, textarea, select')) return;
+
+  if (isLeftKey(event.key)) keys.left = true;
+  if (isRightKey(event.key)) keys.right = true;
+
+  // Durante a partida, as setas movem a nave em vez de rolar a página
+  if (game.screen === 'jogando' &amp;&amp; (isLeftKey(event.key) || isRightKey(event.key))) {
+    event.preventDefault();
+  }
+}
+
+function handleKeyUp(event) {
+  if (isLeftKey(event.key)) keys.left = false;
+  if (isRightKey(event.key)) keys.right = false;
+}</code></pre></figure>
+          <figure class="snippet" data-trecho="movimento" data-label="Passo 3 · a cada quadro, x muda"><figcaption><span class="snippet__file">js/game.js</span> <span class="snippet__lines">linhas 137–145</span> <span class="snippet__label">Passo 3 · a cada quadro, x muda</span></figcaption><pre><code>function updatePlayer(deltaTime) {
+  // distância = velocidade × tempo
+  if (keys.left) player.x -= config.playerSpeed * deltaTime;
+  if (keys.right) player.x += config.playerSpeed * deltaTime;
+
+  // Não deixa a nave sair da tela
+  if (player.x &lt; 0) player.x = 0;
+  if (player.x &gt; GAME_WIDTH - player.width) player.x = GAME_WIDTH - player.width;
+}</code></pre></figure>
+          <figure class="snippet" data-trecho="desenhar-nave" data-label="Passo 4 · o Canvas desenha"><figcaption><span class="snippet__file">js/game.js</span> <span class="snippet__lines">linhas 317–343</span> <span class="snippet__label">Passo 4 · o Canvas desenha</span></figcaption><pre><code>function drawPlayer() {
+  const { x, y, width, height } = player;
+
+  // Chama do motor (pisca um pouco a cada quadro)
+  const flame = 10 + Math.random() * 8;
+  ctx.fillStyle = '#f59e0b';
+  ctx.beginPath();
+  ctx.moveTo(x + width * 0.35, y + height - 6);
+  ctx.lineTo(x + width / 2, y + height + flame);
+  ctx.lineTo(x + width * 0.65, y + height - 6);
+  ctx.fill();
+
+  // Corpo da nave: um triângulo
+  ctx.fillStyle = '#7dd3fc';
+  ctx.beginPath();
+  ctx.moveTo(x + width / 2, y);       // ponta de cima
+  ctx.lineTo(x + width, y + height);  // canto direito
+  ctx.lineTo(x, y + height);          // canto esquerdo
+  ctx.closePath();
+  ctx.fill();
+
+  // Janela da cabine
+  ctx.fillStyle = '#4c1d95';
+  ctx.beginPath();
+  ctx.arc(x + width / 2, y + height * 0.55, 6, 0, Math.PI * 2);
+  ctx.fill();
+}</code></pre></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== LABORATÓRIO ===================== -->
+    <section class="section" id="laboratorio">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="eyebrow">05 · Laboratório de experimentação</p>
+          <h2>Mude as regras. Mas primeiro, aposte no resultado.</h2>
+          <p class="sec-lead">Cientistas fazem assim: <b>hipótese → experimento → comparação</b>. Escreva o que você acha que vai acontecer, mude um valor e jogue.</p>
+        </header>
+
+        <div class="lab">
+          <form class="lab__controls" id="lab-form" novalidate>
+            <fieldset>
+              <legend>Parâmetros do jogo</legend>
+
+              <div class="param" data-param="playerSpeed">
+                <label for="p-playerSpeed">Velocidade da nave <small>px/s</small></label>
+                <input type="range" id="p-playerSpeed" min="50" max="800" step="10">
+                <p class="param__vals"><span>Atual: <output data-current>250</output></span><span>Original: <b data-default>250</b></span></p>
+              </div>
+
+              <div class="param" data-param="meteorSpeed">
+                <label for="p-meteorSpeed">Velocidade dos meteoros <small>px/s</small></label>
+                <input type="range" id="p-meteorSpeed" min="50" max="600" step="10">
+                <p class="param__vals"><span>Atual: <output data-current>150</output></span><span>Original: <b data-default>150</b></span></p>
+              </div>
+
+              <div class="param" data-param="initialLives">
+                <label for="p-initialLives">Vidas iniciais</label>
+                <input type="range" id="p-initialLives" min="1" max="10" step="1">
+                <p class="param__vals"><span>Atual: <output data-current>3</output></span><span>Original: <b data-default>3</b></span></p>
+              </div>
+
+              <div class="param" data-param="pointsPerMeteor">
+                <label for="p-pointsPerMeteor">Pontos por meteoro desviado</label>
+                <input type="range" id="p-pointsPerMeteor" min="1" max="100" step="1">
+                <p class="param__vals"><span>Atual: <output data-current>10</output></span><span>Original: <b data-default>10</b></span></p>
+              </div>
+
+              <div class="param" data-param="meteorSpawnInterval">
+                <label for="p-meteorSpawnInterval">Intervalo entre meteoros <small>ms</small></label>
+                <input type="range" id="p-meteorSpawnInterval" min="200" max="3000" step="50">
+                <p class="param__vals"><span>Atual: <output data-current>1000</output></span><span>Original: <b data-default>1000</b></span></p>
+              </div>
+            </fieldset>
+
+            <div class="lab__buttons">
+              <button class="btn btn--ghost" type="button" id="lab-apply">Aplicar configurações</button>
+              <button class="btn btn--primary" type="button" id="lab-start">Iniciar nova partida</button>
+              <button class="btn btn--text" type="button" id="lab-reset">Restaurar padrão</button>
+            </div>
+            <p class="lab__status" id="lab-status" role="status"></p>
+          </form>
+
+          <div class="lab__side">
+            <div class="hypo">
+              <label for="lab-hypothesis"><span class="hypo__n">1</span> Sua hipótese</label>
+              <p class="hypo__help">Antes de jogar, complete: <em>"Se eu mudar ___ para ___, acho que ___, porque ___."</em></p>
+              <textarea id="lab-hypothesis" rows="4" placeholder="Ex.: Se eu dobrar a velocidade da nave para 500, acho que vou desviar mais fácil, mas vou errar a posição com mais frequência."></textarea>
+              <div class="hypo__ideas">
+                <span>Ideias:</span>
+                <button type="button" class="chip" data-idea="Se a nave andar a 500 px/s, ela cruza a tela de 480 px em menos de 1 segundo. Acho que vai ficar mais fácil desviar, mas difícil de parar no lugar certo.">Nave a 500</button>
+                <button type="button" class="chip" data-idea="Se os meteoros nascerem a cada 400 ms, vão aparecer mais de 2 por segundo. Acho que vou perder as vidas bem mais rápido.">Meteoros a cada 400 ms</button>
+                <button type="button" class="chip" data-idea="Se eu começar com 1 vida, acho que a partida vai durar menos, mesmo jogando do mesmo jeito.">Só 1 vida</button>
+              </div>
+            </div>
+
+            <div class="log">
+              <h3><span class="hypo__n">2</span> Seus experimentos</h3>
+              <p class="log__empty" id="log-empty">Ainda não há experimentos. Escreva uma hipótese e clique em <b>Iniciar nova partida</b>.</p>
+              <ol class="log__list" id="log-list"></ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== IA ===================== -->
+    <section class="section section--alt" id="ia">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="eyebrow">06 · Inteligência artificial no desenvolvimento</p>
+          <h2>Feito com o Claude. Entendido, testado e explicado por uma pessoa.</h2>
+          <p class="sec-lead">Este projeto é uma demonstração de programação assistida por IA. O código foi gerado com auxílio do Claude, a partir de requisitos definidos pelo candidato.</p>
+        </header>
+
+        <blockquote class="principle">
+          <p>"A inteligência artificial deve atuar como uma parceira e uma ferramenta de desenvolvimento, não como substituta do pensamento crítico e da criatividade do estudante."</p>
+        </blockquote>
+
+        <div class="ai-grid">
+          <article class="ai-card ai-card--wide">
+            <h3>O prompt do jogo</h3>
+            <p>O jogo foi gerado a partir do prompt geral escrito pelo candidato. A parte dele que descreve só o jogo está em <a href="PROMPT_JOGO.md" data-repo-file="PROMPT_JOGO.md">PROMPT_JOGO.md</a>, pronta para ser reutilizada. Ela funciona porque diz <b>o que</b> construir, <b>para quem</b> e <b>com quais limites</b>:</p>
+            <ul class="checks">
+              <li>Define o público (iniciantes de 13 a 17 anos) e pede código didático, com nomes claros e comentários em português.</li>
+              <li>Lista as mecânicas uma a uma: movimento, meteoros, colisões, vidas, pontuação, início e fim.</li>
+              <li>Exige constantes de configuração no topo, velocidades em pixels por segundo e <code>deltaTime</code>.</li>
+              <li>Pede para separar responsabilidades em funções e evitar abstrações desnecessárias.</li>
+              <li>Proíbe dependências externas e define como validar o resultado.</li>
+            </ul>
+          </article>
+
+          <article class="ai-card">
+            <h3>Requisitos definidos pelo candidato</h3>
+            <ul class="checks">
+              <li>Tema espacial, público de 13 a 17 anos, sem visual infantil.</li>
+              <li>JavaScript puro, Canvas e GitHub Pages, sem dependências.</li>
+              <li>Seis conceitos explicados com trechos reais do código.</li>
+              <li>Laboratório com hipótese antes de cada experimento.</li>
+              <li>Transparência sobre o uso de IA.</li>
+            </ul>
+          </article>
+
+          <article class="ai-card">
+            <h3>O que a IA implementou</h3>
+            <ul class="checks">
+              <li>O jogo (<code>js/game.js</code>) e a página (<code>index.html</code>, <code>css/style.css</code>, <code>js/main.js</code>).</li>
+              <li>Os diagramas, o laboratório e os textos explicativos.</li>
+              <li>A documentação: README, AI_USAGE, PROMPT_JOGO e ROTEIRO_VIDEO.</li>
+            </ul>
+          </article>
+
+          <article class="ai-card">
+            <h3>Por que entender o código importa</h3>
+            <p>Código gerado e não entendido é código que ninguém consegue consertar. Cada trecho desta página foi escolhido para poder ser explicado linha por linha a um estudante.</p>
+          </article>
+
+          <article class="ai-card">
+            <h3>Testes e validação</h3>
+            <p>IA erra. Durante a geração, o jogo passou por testes automáticos em navegador real: movimento, colisões, pontuação, fim de jogo, reinício, parâmetros do laboratório, celular e console sem erros. A validação pessoal do candidato fica registrada em <a href="AI_USAGE.md" data-repo-file="AI_USAGE.md">AI_USAGE.md</a>.</p>
+          </article>
+
+          <article class="ai-card ai-card--pending">
+            <h3>Alterações feitas pelo candidato</h3>
+            <p class="pending">A preencher pelo candidato, com as mudanças e correções feitas pessoalmente no código. Registro em <a href="AI_USAGE.md" data-repo-file="AI_USAGE.md">AI_USAGE.md</a>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== VÍDEO ===================== -->
+    <section class="section" id="demonstracao">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="eyebrow">07 · Demonstração técnica</p>
+          <h2>A lógica explicada em vídeo.</h2>
+          <p class="sec-lead">O prompt, a movimentação da nave e um experimento ao vivo: mudar a velocidade de 250 para 500, prever o resultado e comparar.</p>
+        </header>
+        <div class="video" id="video-slot">
+          <div class="video__placeholder">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <p><b>Vídeo em breve.</b> O roteiro da gravação está em <a href="ROTEIRO_VIDEO.md" data-repo-file="ROTEIRO_VIDEO.md">ROTEIRO_VIDEO.md</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== OUTROS PROJETOS ===================== -->
+    <section class="section section--alt" id="autor">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="eyebrow">08 · Quem fez e outros projetos</p>
+          <h2>Thales Miguel Hajes</h2>
+          <p class="sec-lead">Estudante de Análise e Desenvolvimento de Sistemas no IFSP, cofundador da ScorpionBits e instrutor de desenvolvimento de jogos em iniciativas educacionais.</p>
+        </header>
+
+        <article class="project">
+          <figure class="project__img">
+            <img src="assets/tirania.webp" width="1023" height="604" alt="Capa do jogo Tirania" loading="lazy" decoding="async">
+          </figure>
+          <div class="project__body">
+            <p class="project__tag">Godot · GameLab Sesc Araraquara</p>
+            <h3>Tirania</h3>
+            <p>Projeto desenvolvido em Godot no contexto do GameLab do Sesc Araraquara, uma formação de 45 horas em desenvolvimento de jogos.</p>
+            <dl class="project__facts">
+              <div><dt>Mecânicas</dt><dd class="pending">A preencher pelo candidato.</dd></div>
+              <div><dt>Minha contribuição</dt><dd class="pending">A preencher pelo candidato.</dd></div>
+              <div><dt>Uso de IA</dt><dd>O Tirania não utilizou inteligência artificial generativa. Nos demais projetos educacionais, quando usada, a IA serviu apenas como apoio à documentação.</dd></div>
+            </dl>
+            <div class="project__links">
+              <a class="btn btn--primary btn--small" href="https://scorpionbits.itch.io/tirania" target="_blank" rel="noopener">Jogar no itch.io ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="links">
+          <h3>Links complementares</h3>
+          <ul>
+            <li><a href="https://thalesmiguelhajes.github.io/ThalesMiguelHajes/" target="_blank" rel="noopener"><span>Portfólio pessoal</span><small>thalesmiguelhajes.github.io</small></a></li>
+            <li><a href="https://scorpionbits.com/" target="_blank" rel="noopener"><span>ScorpionBits</span><small>scorpionbits.com</small></a></li>
+            <li><a href="https://github.com/scorpion-bits" target="_blank" rel="noopener"><span>GitHub</span><small>github.com/scorpion-bits</small></a></li>
+            <li><a href="https://github.com/scorpion-bits-account" target="_blank" rel="noopener"><span>GitHub</span><small>github.com/scorpion-bits-account</small></a></li>
+            <li><a href="#" id="source-link" target="_blank" rel="noopener"><span>Código-fonte deste projeto</span><small id="source-link-label">GitHub</small></a></li>
+          </ul>
+          <div class="godot" id="godot-videos" hidden>
+            <h3>Videoaulas de Godot</h3>
+            <ul id="godot-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>AstroDash Web · projeto educacional de Thales Miguel Hajes</p>
+      <a class="btn btn--ghost btn--small" id="source-button" href="#" target="_blank" rel="noopener">Ver o código no GitHub</a>
+    </div>
+  </footer>
+
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
